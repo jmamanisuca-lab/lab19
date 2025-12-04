@@ -1,0 +1,8 @@
+fetch("https://pokeapi.co/api/v2/pokemon/pikachu")
+ .then(res => res.json())
+ .then(data => console.log("Altura:", data.height))
+ .catch(err => console.error("ERROR", err))
+ fetch("https://pokeapi.co/api/v2/pokemon/pikachu")
+ .then(res => res.json())
+ .then(data => console.log("PESO:", data.weight))
+ .catch(err => console.error("ERROR", err))

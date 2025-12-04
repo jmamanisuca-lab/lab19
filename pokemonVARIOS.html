@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POKEMONES VARIOS</title>
+    <link rel="stylesheet" href="pokemonvarios.css">
+</head>
+<body>
+    <h1>Pokemones del 1 al 10</h1>
+
+<div class="container" id="pokemonContainer"></div>
+
+<script>
+    let listPokemon = [];
+
+    async function cargarPokemon() {
+        for (let i = 1; i <= 10; i++) {
+            const res= await fetch(`https://pokeapi.co/api/v2/pokemon/${i}`);
+            const data = await res.json();
+            listPokemon.push(data);
+            const card = document.createElement("div");
+            card.classList.add("card");
+
+            card.innerHTML = `
+                <h3>${data.name.toUpperCase()}</h3>
+                <img src="${data.sprites.front_default}" alt="${data.name}">
+                <p>ID: ${data.id}</p>
+            `;
+
+            document.getElementById("pokemonContainer").appendChild(card);
+        }
+        console.log("Pokémon cargados:", listPokemon);
+    }
+    cargarPokemon();
+</script>
+</body>
+</html>
